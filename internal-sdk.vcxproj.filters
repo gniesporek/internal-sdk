@@ -157,6 +157,9 @@
     <ClCompile Include="valve\functions\bone_system.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="core\hooks\test_hook\test_hook.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core\utils\utils.h">
@@ -646,6 +649,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="valve\functions\bone_system.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="core\hooks\test_hook\test_hook.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

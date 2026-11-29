@@ -82,7 +82,7 @@ void Visuals::Name(CCSPlayerController* pController, BoundingBox bbox)
 	if (!rawName)
 		return;
 
-	std::string playerName = pController->GetName();
+	std::string playerName = std::string(rawName).c_str();
 	if (playerName.empty())
 		return;
 	

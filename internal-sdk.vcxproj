@@ -118,6 +118,7 @@
     <ClCompile Include="core\hooks\engine2\engine2.cpp" />
     <ClCompile Include="core\hooks\hooks.cpp" />
     <ClCompile Include="core\hooks\input_system\input_system.cpp" />
+    <ClCompile Include="core\hooks\test_hook\test_hook.cpp" />
     <ClCompile Include="core\renderer\drawing.cpp" />
     <ClCompile Include="core\renderer\renderer.cpp" />
     <ClCompile Include="core\schema\schema.cpp" />
@@ -165,6 +166,7 @@
     <ClInclude Include="core\hooks\engine2\engine2.h" />
     <ClInclude Include="core\hooks\hooks.h" />
     <ClInclude Include="core\hooks\input_system\input_system.h" />
+    <ClInclude Include="core\hooks\test_hook\test_hook.h" />
     <ClInclude Include="core\renderer\drawing.h" />
     <ClInclude Include="core\renderer\renderer.h" />
     <ClInclude Include="core\schema\schema.h" />

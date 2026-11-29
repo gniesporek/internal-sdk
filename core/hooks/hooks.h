@@ -17,6 +17,7 @@
 #include "client/remove_entity.h"
 #include "client/create_move.h"
 #include "client/validate_user_command.h"
+#include "test_hook/test_hook.h"
 
 #include "../features/features.h"
 
