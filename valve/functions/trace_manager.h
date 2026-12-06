@@ -289,6 +289,7 @@ public:
 	static void GetTraceInformation(CTraceData* pTraceData, CGameTrace* pGameTrace, float unkown, void* array);
 	static C_BaseEntity* TraceLine(Vector3D startPosition, Vector3D endPosition, C_CSPlayerPawn* target);
     static bool TraceShape(Vector3D startPosition, Vector3D endPosition, CRay* pRay, CTraceFilter* pTraceFilter, CGameTrace* pTrace);
+	static bool ClipRayToEntity(CRay* pRay, Vector3D startPosition, Vector3D EndPosition, C_CSPlayerPawn* pPawn, CTraceFilter* pTraceFilter, CGameTrace* pGameTrace);
 };
 
 class PenetrationData {

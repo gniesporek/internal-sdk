@@ -105,3 +105,51 @@ Vector3D Math::CalculateAngle(const Vector3D& source, const Vector3D& destinatio
 
     return qAngles;
 }
+
+Vector2D Math::PredictSpread(int weaponIndex, C_CSWeapon* pWeapon, int nRandomSeed, float flInAccuracy, float flSpread)
+{
+    typedef void(__thiscall* PredictSpread_t)(int16_t, int, int, std::uint32_t, float, float, float, float*, float*);
+    static auto PredictSpread = (PredictSpread_t)Utils::Memory::SignatureScan("client.dll", "48 8B C4 48 89 58 18 48 89 68 20 89 50 10");
+
+    Vector2D Spread;
+
+    PredictSpread(weaponIndex, 1, 0, nRandomSeed, flInAccuracy, flSpread, pWeapon->GetRecoilIndex(), &Spread.x, &Spread.y);
+
+    return Spread;
+}
+
+// valve sdk
+void Math::AngleVectors(const Vector3D& angles, Vector3D* forward, Vector3D* right, Vector3D* up)
+{
+    float pitch = angles.x * (3.14159265358979323846f / 180.0f);
+    float yaw = angles.y * (3.14159265358979323846f / 180.0f);
+    float roll = angles.z * (3.14159265358979323846f / 180.0f);
+
+    float sp = sinf(pitch);
+    float cp = cosf(pitch);
+    float sy = sinf(yaw);
+    float cy = cosf(yaw);
+    float sr = sinf(roll);
+    float cr = cosf(roll);
+
+    if (forward)
+    {
+        forward->x = cp * cy;
+        forward->y = cp * sy;
+        forward->z = -sp;
+    }
+
+    if (right)
+    {
+        right->x = -1 * sr * sp * cy + -1 * cr * -sy;
+        right->y = -1 * sr * sp * sy + -1 * cr * cy;
+        right->z = -1 * sr * cp;
+    }
+
+    if (up)
+    {
+        up->x = cr * sp * cy + -sr * -sy;
+        up->y = cr * sp * sy + -sr * cy;
+        up->z = cr * cp;
+    }
+}

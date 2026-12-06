@@ -29,6 +29,11 @@ void CreateMove::hkCreateMove(CCSGOInput* a1, int a2, char a3)
 	if (!pUserCmd || !pUserCmd->CSGOUserCmd.BaseUserCmd || !pUserCmd->CSGOUserCmd.BaseUserCmd->ViewAngles)
 		return;
 
+	Prediction::Start();
+
 	Assistance::Run(pUserCmd);
+	Miscellaneous::Run(pUserCmd);
+
+	Prediction::End();
 
 }

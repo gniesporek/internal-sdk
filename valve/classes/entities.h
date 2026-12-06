@@ -64,9 +64,12 @@ public:
     SCHEMA("C_CSWeaponBase","m_bInReload",IsReloading,bool)
     SCHEMA("C_BasePlayerWeapon", "m_iClip1", GetClip, int)
     SCHEMA("C_BasePlayerWeapon", "m_nNextPrimaryAttackTick",GetNextPrimaryAttackTick,int)
+	SCHEMA("C_CSWeaponBase", "m_flRecoilIndex", GetRecoilIndex, float)
     CCSWeaponBaseVData* GetWeaponData();
     void UpdateAccuracy();
     bool CanFire();
+	float GetInaccuracy();
+	float GetSpread();
 };
 
 class CPlayer_ItemServices {
@@ -136,4 +139,5 @@ public:
 	SCHEMA("C_BaseEntity", "m_flSimulationTime", GetSimulationTime, float)
     SCHEMA("C_EconEntity","m_AttributeManager",GetAttributeManager,C_AttributeContainer)
     SCHEMA("C_BaseEntity","m_fFlags",GetFlags, int32_t)
+	SCHEMA("C_BaseEntity", "m_MoveType", GetMoveType, uint8_t)
 };

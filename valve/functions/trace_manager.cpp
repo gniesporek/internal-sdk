@@ -61,6 +61,20 @@ bool TraceManager::TraceShape(Vector3D startPosition, Vector3D endPosition, CRay
 	return TraceShape(CVPhys2World, pRay, startPosition, endPosition, pTraceFilter, pTrace);
 }
 
+bool TraceManager::ClipRayToEntity(CRay* pRay, Vector3D startPosition, Vector3D EndPosition, C_CSPlayerPawn* pPawn, CTraceFilter* pTraceFilter, CGameTrace* pGameTrace)
+{
+	typedef bool(__fastcall* oClipRayToEntity)(void*, CRay*, Vector3D, Vector3D, C_CSPlayerPawn*, CTraceFilter*, CGameTrace*);
+	static oClipRayToEntity ClipRayToEntity = (oClipRayToEntity)(Utils::Memory::SignatureScan("client.dll", "4C 89 44 24 ? 48 89 54 24 ? 48 89 4C 24 ? 55 53 56 57 41 55 41 56 41 57"));
+	static void* CVPhys2World = *(void***)(Utils::Memory::RelativeAddress(Utils::Memory::SignatureScan("client.dll", "48 8B 0D ? ? ? ? 48 8D 94 24 ? ? ? ? 4C 8B CF"), 3, 7));
+
+	if (!CVPhys2World)
+		return false;
+
+	return ClipRayToEntity(CVPhys2World, pRay, startPosition, EndPosition, pPawn, pTraceFilter, pGameTrace);
+}
+
+
+
 void PenetrationSystem::ScaleDamage(const int HitGroup, C_CSPlayerPawn* pPawn, const float WeaponArmorRatio, const float HeadshotMultiplier, float* DamageToScale)
 {
 	float headDamageScale = 1.f; 

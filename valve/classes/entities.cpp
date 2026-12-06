@@ -115,6 +115,21 @@ void C_CSWeapon::UpdateAccuracy()
     UpdateAccuracyPenalty(this);
 }
 
+float C_CSWeapon::GetInaccuracy()
+{
+    float a1, a2;
+    typedef float(__thiscall* fnGetInaccuarcy)(C_CSWeapon*, float*, float*);
+    static auto GetInaccuracy = (fnGetInaccuarcy)(Utils::Memory::SignatureScan("client.dll", "48 89 5C 24 ? 55 56 57 48 81 EC ? ? ? ? 44 0F 29 84 24"));
+    return GetInaccuracy(this, &a1, &a2);
+}
+
+float C_CSWeapon::GetSpread()
+{
+    typedef float(__thiscall* fnGetSpread)(C_CSWeapon*);
+    static auto GetSpread = (fnGetSpread)(Utils::Memory::SignatureScan("client.dll", "48 63 91 ? ? ? ? 48 8B 81 ? ? ? ? 85 D2 78 ? 48 83 FA ? 73 ? F3 0F 10 84 90 ? ? ? ? C3 F3 0F 10 80 ? ? ? ? C3 CC CC CC CC CC 40 53"));
+    return GetSpread(this);
+}
+
 bool C_CSWeapon::CanFire()
 {
     CCSWeaponBaseVData* weaponInfo = this->GetWeaponData();

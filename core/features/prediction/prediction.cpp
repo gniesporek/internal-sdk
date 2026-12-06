@@ -12,3 +12,18 @@ void Prediction::RunClientPrediction(PredictionStage predictionStage)
 
 	ClientSidePrediction(NetworkGameClientWrapper::pNetworkGameClientWrapper, predictionStage);
 }
+
+void Prediction::Start()
+{
+	if (Globals::LocalPlayerPawn && Globals::LocalPlayerPawn->IsEntityAlive())
+	{
+		Prediction::Info::PredictedFlags = Globals::LocalPlayerPawn->GetFlags();
+	}
+}
+
+void Prediction::End()
+{
+ 
+	// restore our predicted info
+
+}

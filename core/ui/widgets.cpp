@@ -46,6 +46,8 @@ void Widgets::DrawForm(Vector2D position, Vector2D size, const char* title)
     case 2:
         Widgets::SubTab(Vector2D(position.x + 188, position.y + 50), "miscellaneous configuration", 258);
 
+		Controls::CheckBox::Draw(Vector2D(position.x + 176, position.y + 59), "bunny hop", Variables::Miscellaneous::BunnyHop);
+
         break;
     
     default:

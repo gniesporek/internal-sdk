@@ -5,6 +5,7 @@
 class Assistance {
 public:
 	static void Run(CUserCmd* pCommand);
+	static bool SeededHitChance(C_CSPlayerPawn* target, Vector3D angle, C_CSWeapon* weapon, int weaponIndex, CUserCmd* cmd);
 
 	static inline C_CSPlayerPawn* GetTargetEntity() { return PlayerInformation::pTargetEntity; }
 private:

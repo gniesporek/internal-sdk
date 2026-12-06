@@ -12,6 +12,12 @@ enum class PredictionStage : int {
 class Prediction {
 public:
 	static void RunClientPrediction(PredictionStage predictionStage);
-private:
 
+	static void Start();
+	static void End();
+
+	class Info {
+	public:
+		static inline int PredictedFlags = 0;
+	};
 };

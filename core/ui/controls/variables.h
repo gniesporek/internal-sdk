@@ -20,4 +20,8 @@ public:
 		static inline bool WeaponText = false;
 		static inline bool Skeleton = false;
 	};
+	class Miscellaneous {
+	public:
+		static inline bool BunnyHop = false;
+	};
 };
