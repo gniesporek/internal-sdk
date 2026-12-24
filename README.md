@@ -1,4 +1,33 @@
-sdk for cs2
+## SDK for CS2
+
+## Features
+
+### Assistance `FOV based aimbot`
+
+* Enable
+* Render Target
+* Silent Aim
+* Auto Shoot
+* Seeded HitChance
+* Roll NoSpread
+* HitChance (default: `65`)
+* Auto Stop
+
+### Visuals
+
+* Enable
+* Bounding Box
+* Name
+* Health
+* Weapon Text
+* Skeleton
+
+### Miscellaneous
+
+* BunnyHop (`simple`)
+* AntiAim (`pitch down, yaw backward`)
+* FastStop
+
 
 <img width="415" height="309" alt="obraz" src="https://github.com/user-attachments/assets/2ad18b49-09a2-40df-bc53-3c41dd89fb3c" />
 
