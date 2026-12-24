@@ -12,6 +12,8 @@ void __fastcall OnClientOutput::hkOnClientOutput(__int64 a1, __int64 a2)
 
 		Visuals::Paint();
 
+		Miscellaneous::Paint();
+
 		RenderStackSystem::SwapDrawData();
 	}
 

@@ -13,17 +13,57 @@ void Prediction::RunClientPrediction(PredictionStage predictionStage)
 	ClientSidePrediction(NetworkGameClientWrapper::pNetworkGameClientWrapper, predictionStage);
 }
 
-void Prediction::Start()
+void Prediction::Start(CUserCmd* pCommand)
 {
-	if (Globals::LocalPlayerPawn && Globals::LocalPlayerPawn->IsEntityAlive())
-	{
-		Prediction::Info::PredictedFlags = Globals::LocalPlayerPawn->GetFlags();
-	}
+
+	if (!Interfaces::pEngineClient->IsConnected() || !Interfaces::pEngineClient->IsInGame())
+		return;
+
+	if (!Globals::LocalPlayerPawn->IsEntityAlive())
+		return;
+
+	CPlayerMovementServices* moveServices = Globals::LocalPlayerPawn->GetMovementServices();
+	if (!moveServices)
+		return;
+
+	CPlayer_WeaponServices* weaponServices = Globals::LocalPlayerPawn->GetWeaponServices();
+	if (!weaponServices)
+		return;
+
+	Globals::ActiveWeapon = nullptr; // reset
+
+	Globals::ActiveWeapon = (C_CSWeapon*)EntitySystem::GetEntityByHandle(weaponServices->GetWeaponHandle());
+
+	if (!Globals::ActiveWeapon)
+		return;
+
+	moveServices->SetPredictionData(pCommand);
+
+	Globals::ActiveWeapon->UpdateAccuracy();
+
+	Prediction::Info::PredictedTickBase = Globals::LocalPlayerController->GetTickBase();
+
+	Prediction::Info::PredictedFlags = Globals::LocalPlayerPawn->GetFlags();
+	Prediction::Info::PredictedInaccuracy = Globals::ActiveWeapon->GetInaccuracy();
+	Prediction::Info::PredictedSpread = Globals::ActiveWeapon->GetSpread();
+
+	Globals::PredictedEyePosition = Globals::LocalPlayerPawn->GetShootPosition();
+
+	Globals::LocalPlayerController->RunPhysicsThink();
 }
 
 void Prediction::End()
 {
- 
-	// restore our predicted info
+	if (!Interfaces::pEngineClient->IsConnected() || !Interfaces::pEngineClient->IsInGame())
+		return;
 
+	if (!Globals::LocalPlayerPawn->IsEntityAlive())
+		return;
+
+	// restore our predicted info
+	CPlayerMovementServices* moveServices = Globals::LocalPlayerPawn->GetMovementServices();
+	if (!moveServices)
+		return;
+
+	moveServices->ResetPredictionData();
 }

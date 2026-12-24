@@ -28,7 +28,9 @@ void Widgets::DrawForm(Vector2D position, Vector2D size, const char* title)
         Controls::CheckBox::Draw(Vector2D(position.x + 176, position.y + 74), "render target", Variables::Assistance::RenderTarget);
 		Controls::CheckBox::Draw(Vector2D(position.x + 176, position.y + 89), "silent aim", Variables::Assistance::SilentAim);
 		Controls::CheckBox::Draw(Vector2D(position.x + 176, position.y + 104), "auto shoot", Variables::Assistance::AutoShoot);
-
+        Controls::CheckBox::Draw(Vector2D(position.x + 176, position.y + 119), "hit chance", Variables::Assistance::HitChance);
+        Controls::Slider::Draw("test", Vector2D(position.x + 174, position.y + 135), Variables::Assistance::HitchanceValue, 1, 100, false);
+        Controls::CheckBox::Draw(Vector2D(position.x + 176, position.y + 152), "auto stop", Variables::Assistance::AutoStop);
         break;
 
     case 1:
@@ -47,6 +49,9 @@ void Widgets::DrawForm(Vector2D position, Vector2D size, const char* title)
         Widgets::SubTab(Vector2D(position.x + 188, position.y + 50), "miscellaneous configuration", 258);
 
 		Controls::CheckBox::Draw(Vector2D(position.x + 176, position.y + 59), "bunny hop", Variables::Miscellaneous::BunnyHop);
+		Controls::CheckBox::Draw(Vector2D(position.x + 176, position.y + 74), "anti aim", Variables::Miscellaneous::AntiAim);
+        Controls::CheckBox::Draw(Vector2D(position.x + 176, position.y + 89), "quick stop", Variables::Miscellaneous::FastStop);
+
 
         break;
     

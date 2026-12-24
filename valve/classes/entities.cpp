@@ -4,6 +4,8 @@
 
 #include "../../core/ui/controls/variables.h"
 
+#include "../../valve/structs/c_move_data.h"
+
 bool C_BaseEntity::IsEntityPlayerController()
 {
     if (FNV1A::Hash(this->GetSchemaClassBinding()->szName) == FNV1A::Hash("CCSPlayerController"))
@@ -50,7 +52,7 @@ Vector3D C_BaseEntity::GetShootPosition()
 
     ShootInfo shootInfo{};
 	shootInfo.tick = Globals::LocalPlayerController->GetTickBase();
-	shootInfo.fraction = Variables::Assistance::AutoShoot ? std::nextafterf(1.0f, 0.0f) : 0.f;
+	shootInfo.fraction = 0.f;
      
     typedef void* (__fastcall* fnCalcShootPos)(Vector3D*, C_BaseEntity*, ShootInfo*, void*, void*);
     static auto CalculateShootPosition = (fnCalcShootPos)Utils::Memory::SignatureScan("client.dll", "48 89 5C 24 ? 48 89 6C 24 ? 56 57 41 56 48 83 EC ? 44 8B 92");
@@ -70,6 +72,21 @@ Vector3D C_BaseEntity::GetPunchAngle()
     static auto GetPunchAngleFn = (fnGetPunchAngle)(Utils::Memory::SignatureScan("client.dll", "40 53 48 83 EC ? 48 8B 89 ? ? ? ? 48 8B DA E8"));
     GetPunchAngleFn(this, &punchAngle, true);
     return punchAngle;
+}
+
+C_BaseHandle C_BaseEntity::GetEntityHandle()
+{
+    // "xref" GetEntityHandle int *__fastcall sub_15E1B90(__int64 a1, int *a2)
+
+    typedef int* (__fastcall* fnGetEntityHandle)(C_BaseEntity*, int*);
+	static auto GetEntityHandleFn = (fnGetEntityHandle)(Utils::Memory::SignatureScan("client.dll", "4C 8B CA 48 85 C9"));
+	if (!GetEntityHandleFn)
+		return C_BaseHandle();
+
+	int rawHandle = -1;
+	GetEntityHandleFn(this, &rawHandle);
+
+    return C_BaseHandle(rawHandle);
 }
 
 CSchemaClassBinding* CEntityInstance::GetSchemaClassBinding()
@@ -100,6 +117,37 @@ void CPlayerMovementServices::ResetPredictionData()
     typedef void(__thiscall* fnResetPredictionData)(CPlayerMovementServices*);
     static auto ResetPredictionData = (fnResetPredictionData)(Utils::Memory::SignatureScan("client.dll", "48 83 EC ? B9 ? ? ? ? E8 ? ? ? ? 48 C7 05"));
     ResetPredictionData(this);
+}
+
+void CPlayerMovementServices::RunCommand(CUserCmd* pCommand)
+{
+	typedef void(__thiscall* fnRunCommand)(CPlayerMovementServices*, CUserCmd*);
+	static auto RunCommand = (fnRunCommand)(Utils::Memory::SignatureScan("client.dll", "48 8B C4 48 81 EC ? ? ? ? 48 89 58 ? 48 89 68 ? 48 8B EA 48 89 70 ? 48 8B F1"));
+	RunCommand(this, pCommand);
+}
+
+void CPlayerMovementServices::SetupMove(CUserCmd* pCmd, CMoveData* pMoveData)
+{
+    // dev_create_move_report
+    typedef void(__fastcall* fnSetupMove)(CPlayerMovementServices*, CUserCmd*, CMoveData*);
+    static auto SetupMove = (fnSetupMove)(Utils::Memory::SignatureScan("client.dll", "40 53 56 48 83 EC ? 48 89 6C 24 ? 49 8B F0"));
+    SetupMove(this, pCmd, pMoveData);
+}
+
+void CPlayerMovementServices::ProcessMovement(CMoveData* pMoveData)
+{
+    // #STR: "forward %f\n", "pa start %f", "pa end %f", "end %f %f %f", "following entity %d", "start %f %f %f"
+    typedef void(__fastcall* fnProcessMovement)(CPlayerMovementServices*, CMoveData*);
+    static auto ProcessMovement = (fnProcessMovement)(Utils::Memory::SignatureScan("client.dll", "40 57 41 57 48 81 EC ? ? ? ? 48 83 79"));
+    ProcessMovement(this, pMoveData);
+}
+
+void CPlayerMovementServices::FinishMove(CUserCmd* pCmd, CMoveData* pMoveData)
+{
+    // sv_subtick_movement_view_angles, below the func
+    typedef void(__fastcall* fnFinishMove)(CPlayerMovementServices*, CUserCmd*, CMoveData*);
+    static auto FinishMove = (fnFinishMove)(Utils::Memory::SignatureScan("client.dll", "40 55 53 57 41 56 48 8D 6C 24 ? 48 81 EC ? ? ? ? 44 0F 29 44 24"));
+    FinishMove(this, pCmd, pMoveData);
 }
 
 CCSWeaponBaseVData* C_CSWeapon::GetWeaponData()

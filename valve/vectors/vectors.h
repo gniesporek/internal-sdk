@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdlib>
+#include <mutex>
 
 #include "../../core/utils/utils.h"
 
@@ -74,6 +75,14 @@ public:
 		return *this;
 	}
 
+
+	Vector3D& operator*=(float scalar) {
+		x *= scalar;
+		y *= scalar;
+		z *= scalar;
+		return *this;
+	}
+
 	bool IsZero() const {
 		return x == 0 && y == 0 && z == 0;
 	}
@@ -90,6 +99,44 @@ public:
 		float len = Length();
 		if (len == 0) return Vector3D(0, 0, 0);
 		return Vector3D(x / len, y / len, z / len);
+	}
+	
+	float Length2D() const {
+		return sqrtf(x * x + y * y);
+	}
+
+	void Clamp()
+	{
+		if (x > 89.f) x = 89.f;
+		if (x < -89.f) x = -89.f;
+
+		while (y > 180.f) y -= 360.f;
+		while (y < -180.f) y += 360.f;
+
+		z = 0.f;
+	}
+
+	float NormalizeInPlace() {
+		const float lenght = Length();
+		if (isnan(lenght) || lenght == 0.f)
+			return 0;
+
+		x /= lenght;
+		y /= lenght;
+		z /= lenght;
+		return lenght;
+	};
+
+	float Dot(const Vector3D& v) const {
+		return x * v.x + y * v.y + z * v.z;
+	}
+
+	float Dot(Vector3D v, bool additional) const
+	{
+		if (additional)
+			return this->x * v.y + this->y * v.x + this->z * v.z;
+
+		return this->x * v.x + this->y * v.y + this->z * v.z;
 	}
 };
 
@@ -220,6 +267,85 @@ public:
 			for (int j = 0; j < 4; ++j)
 				data[i][j] = 0.0f;
 	}
+};
+
+
+class CUniformRandomStream
+{
+public:
+	CUniformRandomStream() { SetSeed(0); }
+
+	// Matches Source: SetSeed stores the negative of a positive seed
+	void SetSeed(int iSeed)
+	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+		m_idum = (iSeed < 0) ? iSeed : -iSeed;
+		m_iy = 0;
+	}
+
+	// Generates the next raw integer random (same algorithm/consts as Source)
+	// Returns 0..IM-1
+	int GenerateRandomNumber()
+	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+
+		int j, k;
+
+		if (m_idum <= 0 || !m_iy) {
+			if (-(m_idum) < 1)
+				m_idum = 1;
+			else
+				m_idum = -(m_idum);
+
+			for (j = NTAB + 7; j >= 0; --j) {
+				k = m_idum / IQ;
+				m_idum = IA * (m_idum - k * IQ) - IR * k;
+				if (m_idum < 0) m_idum += IM;
+				if (j < NTAB) m_iv[j] = m_idum;
+			}
+			m_iy = m_iv[0];
+		}
+
+		k = m_idum / IQ;
+		m_idum = IA * (m_idum - k * IQ) - IR * k;
+		if (m_idum < 0) m_idum += IM;
+		j = m_iy / NDIV;
+
+		// defensive clamp (Source does bounds-check and clamps j)
+		if (j < 0) j = 0;
+		if (j >= NTAB) j &= NTAB - 1;
+
+		m_iy = m_iv[j];
+		m_iv[j] = m_idum;
+
+		return m_iy;
+	}
+
+	// float in [low, high)
+	float RandomFloat(float flLow = 0.0f, float flHigh = 1.0f)
+	{
+		// generate float in [0,1)
+		float fl = AM * static_cast<float>(GenerateRandomNumber());
+		if (fl > RNMX) fl = RNMX;
+		return (fl * (flHigh - flLow)) + flLow;
+	}
+
+private:
+	// constants taken from Source SDK's vstdlib/random.cpp
+	static constexpr int IA = 16807;
+	static constexpr int IM = 2147483647;
+	static constexpr int IQ = 127773;
+	static constexpr int IR = 2836;
+	static constexpr int NTAB = 32;
+	static constexpr int NDIV = 1 + (IM - 1) / NTAB;
+	static constexpr float AM = 1.0f / static_cast<float>(IM);
+	static constexpr float EPS = 1.2e-7f;
+	static constexpr float RNMX = 1.0f - EPS;
+
+	std::mutex m_mutex;
+	int m_idum = 0;
+	int m_iy = 0;
+	int m_iv[NTAB]{};
 };
 
 

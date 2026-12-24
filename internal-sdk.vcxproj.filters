@@ -660,6 +660,9 @@
     <ClInclude Include="core\features\miscellaneous\miscellaneous.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="valve\structs\c_move_data.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Library Include="ext\freetype\freetype.lib" />

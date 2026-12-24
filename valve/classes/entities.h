@@ -1,6 +1,7 @@
 #pragma once
 
 class CUserCmd;
+class CMoveData;
 
 class C_BaseHandle
 {
@@ -64,6 +65,7 @@ public:
     SCHEMA("C_CSWeaponBase","m_bInReload",IsReloading,bool)
     SCHEMA("C_BasePlayerWeapon", "m_iClip1", GetClip, int)
     SCHEMA("C_BasePlayerWeapon", "m_nNextPrimaryAttackTick",GetNextPrimaryAttackTick,int)
+    SCHEMA("C_BasePlayerWeapon", "m_flNextPrimaryAttackTickRatio", GetNextPrimaryAttackTickRatio, float)
 	SCHEMA("C_CSWeaponBase", "m_flRecoilIndex", GetRecoilIndex, float)
     CCSWeaponBaseVData* GetWeaponData();
     void UpdateAccuracy();
@@ -118,6 +120,10 @@ class CPlayerMovementServices {
 public:
     void SetPredictionData(CUserCmd* pCommand);
 	void ResetPredictionData();
+	void RunCommand(CUserCmd* pCommand);
+    void SetupMove(CUserCmd* pCmd, CMoveData* pMoveData);
+    void ProcessMovement(CMoveData* pMoveData);
+    void FinishMove(CUserCmd* pCmd, CMoveData* pMoveData);
 };
 
 class C_BaseEntity : public CEntityInstance
@@ -130,6 +136,7 @@ public:
     Vector3D GetEyePosition();
 	Vector3D GetShootPosition();
     Vector3D GetPunchAngle();
+    C_BaseHandle GetEntityHandle();
     SCHEMA("C_BaseModelEntity","m_vecViewOffset",GetViewOffset,Vector3D)
     SCHEMA("C_BaseEntity","m_iHealth", GetHealth,int)
 	SCHEMA("C_BaseEntity", "m_iMaxHealth", GetMaxHealth, int)
@@ -139,5 +146,5 @@ public:
 	SCHEMA("C_BaseEntity", "m_flSimulationTime", GetSimulationTime, float)
     SCHEMA("C_EconEntity","m_AttributeManager",GetAttributeManager,C_AttributeContainer)
     SCHEMA("C_BaseEntity","m_fFlags",GetFlags, int32_t)
-	SCHEMA("C_BaseEntity", "m_MoveType", GetMoveType, uint8_t)
+	SCHEMA("C_BaseEntity", "m_nActualMoveType", GetMoveType, uint8_t)
 };

@@ -13,11 +13,14 @@ class Prediction {
 public:
 	static void RunClientPrediction(PredictionStage predictionStage);
 
-	static void Start();
+	static void Start(CUserCmd* pCommand);
 	static void End();
 
 	class Info {
 	public:
 		static inline int PredictedFlags = 0;
+		static inline float PredictedInaccuracy = 0.0f;
+		static inline float PredictedSpread = 0.0f;
+		static inline int PredictedTickBase = 0;
 	};
 };

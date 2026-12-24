@@ -8,32 +8,29 @@ void CreateMove::hkCreateMove(CCSGOInput* a1, int a2, char a3)
 
 	oCreateMove(a1, a2, a3);
 
+	Cache::PreUpdate(); // call 1 time
+
 	Globals::LocalPlayerPawn = C_CSPlayerPawn::GetLocalPlayer();
-	if (!Globals::LocalPlayerPawn)
-		return;
-
 	Globals::LocalPlayerController = CCSPlayerController::GetLocalPlayer();
-	if (!Globals::LocalPlayerController)
+
+	if (!Globals::LocalPlayerPawn || !Globals::LocalPlayerController)
 		return;
-
-	if (Globals::LocalPlayerPawn && Globals::LocalPlayerPawn->IsEntityAlive()) {
-		if (Globals::LocalPlayerPawn->GetWeaponServices()) {
-
-			Globals::ActiveWeapon = (C_CSWeapon*)EntitySystem::GetEntityByHandle(Globals::LocalPlayerPawn->GetWeaponServices()->GetWeaponHandle());
-			Globals::PredictedEyePosition = Globals::LocalPlayerPawn->GetShootPosition();
-		
-		}
-	}
 
 	CUserCmd* pUserCmd = CUserCmd::GetUserCmd(Globals::LocalPlayerController);
 	if (!pUserCmd || !pUserCmd->CSGOUserCmd.BaseUserCmd || !pUserCmd->CSGOUserCmd.BaseUserCmd->ViewAngles)
 		return;
 
-	Prediction::Start();
+	Vector3D oldAngles = Globals::CameraViewAngles;
+
+	Miscellaneous::RunPrePrediction(pUserCmd);
+
+	Prediction::Start(pUserCmd);
 
 	Assistance::Run(pUserCmd);
+
 	Miscellaneous::Run(pUserCmd);
 
 	Prediction::End();
 
+	Math::MovementCorrection(pUserCmd, oldAngles.y, pUserCmd->CSGOUserCmd.BaseUserCmd->ViewAngles->Angle.y);
 }

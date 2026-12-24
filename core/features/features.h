@@ -6,6 +6,7 @@
 
 #include "../../valve/functions/bone_system.h"
 #include "../../valve/functions/hitbox_system.h"
+#include "../../valve/structs/c_move_data.h"
 
 #include "prediction/prediction.h"
 #include "visuals/visuals.h"

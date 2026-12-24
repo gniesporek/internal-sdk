@@ -1,6 +1,7 @@
 #include "c_user_cmd.h"
 
 #include "../../core/ui/controls/variables.h"
+#include "../../core/features/prediction/prediction.h"
 
 #include "../globals.h"
 
@@ -75,9 +76,9 @@ void CUserCmd::SetInputHistory(Vector3D* vecAngle,CCSPlayerController* pControll
 		entry->SetBits(INPUT_HISTORY_BITS_VIEWANGLES);
 		entry->ViewAngles->Angle = *vecAngle;
 		entry->SetBits(INPUT_HISTORY_BITS_PLAYER_TICK_COUNT);
-		entry->PlayerTickCount = Globals::LocalPlayerController->GetTickBase(); 
+		entry->PlayerTickCount = Globals::LocalPlayerController->GetTickBase();
 		entry->SetBits(INPUT_HISTORY_BITS_PLAYER_TICK_FRACTION);
-		entry->PlayerTickFraction = Variables::Assistance::AutoShoot ? std::nextafterf(1.0f, 0.0f) : 0.f;
+		entry->PlayerTickFraction = 0.f;
 
 
 		entry->SetBits(INPUT_HISTORY_BITS_RENDER_TICK_COUNT);
@@ -87,15 +88,15 @@ void CUserCmd::SetInputHistory(Vector3D* vecAngle,CCSPlayerController* pControll
 
 		// for testing purposes, we can zero out the interpolation info to see if it affects the shoot position calculation
 	
-		//if (entry->PlayerInterp) {
-		//	entry->PlayerInterp->Zero();
-		//}
-		//if (entry->SvInterp0) {
-		//	entry->SvInterp0->Zero();
-		//}
-		//if (entry->SvInterp1) {
-		//	entry->SvInterp1->Zero();
-		//}
+	/*	if (entry->PlayerInterp) {
+			entry->PlayerInterp->Zero();
+		}
+		if (entry->SvInterp0) {
+			entry->SvInterp0->Zero();
+		}
+		if (entry->SvInterp1) {
+			entry->SvInterp1->Zero();
+		}*/
 	}
 }
 

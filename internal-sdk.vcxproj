@@ -316,6 +316,7 @@
     <ClInclude Include="valve\math\math.h" />
     <ClInclude Include="valve\structs\colors.h" />
     <ClInclude Include="valve\structs\c_csgo_input.h" />
+    <ClInclude Include="valve\structs\c_move_data.h" />
     <ClInclude Include="valve\structs\c_user_cmd.h" />
     <ClInclude Include="valve\structs\structs.h" />
     <ClInclude Include="valve\vectors\vectors.h" />

@@ -6,6 +6,8 @@ void AddEntity::hkAddEntity(EntitySystem* entitySystem, C_BaseEntity* baseEntity
 {
 	oAddEntity(entitySystem, baseEntity, handle);
 
+	Cache::preCacheUpdated = true;
+
 	static CCSPlayerController* pController = nullptr;
 
 	if (baseEntity->IsEntityPlayerController()) {
