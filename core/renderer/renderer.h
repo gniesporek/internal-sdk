@@ -6,6 +6,8 @@
 #include "../../ext/imgui/imgui_impl_dx11.h"
 #include "../../ext/imgui/imgui_freetype.h"
 
+#include "../../ext/fonts.h" // custom fonts
+
 #include <d3d11.h>
 #include <D3DX11.h>
 #include <D3DX11tex.h>
@@ -34,6 +36,7 @@ public:
 		0xE000, 0xE226, // icons
 		0,
 	};
+	static inline ImFont* WidgetsIcon = nullptr; // for widgets
 };
 inline Fonts fonts;
 

@@ -129,6 +129,8 @@ bool Renderer::SetupFonts()
 
     ImGui::GetIO().Fonts->AddFontFromFileTTF("C:\\Windows\\Fonts\\verdana.ttf", 12.0f, &smallConfig, Fonts::FontRanges); // default font
 
+    Fonts::WidgetsIcon = ImGui::GetIO().Fonts->AddFontFromMemoryTTF(fa_solid, sizeof(fa_solid), 9.0f, &smallConfig, Fonts::FontRanges); // icons
+
     ImGui::GetIO().Fonts->Build();
 
     MESSAGE_SUCCESS("successfully loaded fonts");
