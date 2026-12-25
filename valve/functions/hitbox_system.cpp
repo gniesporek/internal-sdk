@@ -1,4 +1,5 @@
 #include "hitbox_system.h"
+#include "bone_system.h"
 
 CHitbox* HitboxSystem::GetHitbox(C_CSPlayerPawn* Player, int hitboxIndex)
 {
@@ -20,6 +21,12 @@ Vector3D HitboxSystem::GetHitboxPosition(C_CSPlayerPawn* Player, int hitboxIndex
 {
     if (!Player)
         return Vector3D();
+
+    CGameSceneNode* pSceneNode = Player->GetSceneNode();
+    if (!pSceneNode)
+        return Vector3D{};
+
+    BoneSystem::CalculateBones((CSkeletonInstance*)pSceneNode, 0xFFFFF);
 
     CHitboxSet* set = Player->GetHitboxSet();
     if (!set)
