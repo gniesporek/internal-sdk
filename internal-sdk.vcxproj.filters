@@ -163,6 +163,9 @@
     <ClCompile Include="core\features\miscellaneous\miscellaneous.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="core\features\anti_aim\anti_aim.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core\utils\utils.h">
@@ -661,6 +664,15 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="valve\structs\c_move_data.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="core\features\anti_aim\anti_aim.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ext\fonts.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ext\font_awasome.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

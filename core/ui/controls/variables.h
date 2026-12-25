@@ -13,7 +13,25 @@ public:
 		static inline bool RollNoSpread = false;
 		static inline bool HitChance = true;
 		static inline int HitchanceValue = 65;
+		static inline int MinimumDamage = 50;
 		static inline bool AutoStop = true;
+		static inline bool AutoZoom = false;
+		static inline std::vector<int> selectedHitboxes{ 0 }; // head
+		static inline std::vector<int> selectedSpread{ 0 }; // default
+		static inline bool MultiPoint = false;
+		static inline int HeadScale = 50;
+		static inline int BodyScale = 50;
+		static inline bool VisualizePoints = false;
+	};
+
+	class AntiAim {
+	public:
+		static inline bool Enable = false;
+		static inline bool PitchAngle = false;
+		static inline bool YawAngle = false;
+		static inline bool AtTargets = false;
+		static inline int PitchAngleMode = 0;
+		static inline int YawAngleMode = 0;
 	};
 
 	class Visuals {
@@ -28,7 +46,6 @@ public:
 	class Miscellaneous {
 	public:
 		static inline bool BunnyHop = true;
-		static inline bool AntiAim = true;
 		static inline bool FastStop = true;
 	};
 };

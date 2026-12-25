@@ -22,7 +22,7 @@ void CreateMove::hkCreateMove(CCSGOInput* a1, int a2, char a3)
 
 	Vector3D oldAngles = Globals::CameraViewAngles;
 
-	Miscellaneous::RunPrePrediction(pUserCmd);
+	AntiAim::Run(pUserCmd);
 
 	Prediction::Start(pUserCmd);
 

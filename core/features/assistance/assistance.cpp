@@ -14,8 +14,6 @@ void Assistance::Run(CUserCmd* pCommand)
 	if (!Globals::LocalPlayerPawn->IsEntityAlive())
 		return;
 
-	Miscellaneous::AntiAimInfo::Fired = false;
-
 	PlayerInformation::pTargetEntity = nullptr;
 
 	auto cachedEntities = Cache::GetEntitiesFromCache();
@@ -81,7 +79,7 @@ void Assistance::Run(CUserCmd* pCommand)
 
 		if (PenetrationSystem::SimulateFireBullet(localEyePosition, PlayerInformation::TargetHitboxPosition, PlayerInformation::pTargetEntity, Globals::ActiveWeapon, penData))
 		{
-			if (penData.Damage >= 101) // sanity check 
+			if (penData.Damage >= Variables::Assistance::MinimumDamage) // sanity check 
 			{
 				if (!Globals::ActiveWeapon->CanFire())
 					return;
@@ -103,7 +101,7 @@ void Assistance::Run(CUserCmd* pCommand)
 
 						pCommand->CSGOUserCmd.Attack1StartHistoryIndex = pCommand->CSGOUserCmd.InputHistoryEntry.nCurrentSize - 1;
 						pCommand->CSGOUserCmd.SetBits(CSGOUSERCMD_BITS_ATTACK1_START_HISTORY_INDEX);
-						pCommand->ButtonState.Value |= IN_ATTACK;
+						pCommand->ButtonState.Value |= IN_ATTACK;		
 
 					}
 				}

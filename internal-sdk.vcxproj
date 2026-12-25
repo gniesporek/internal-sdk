@@ -106,6 +106,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="core\cache\cache.cpp" />
+    <ClCompile Include="core\features\anti_aim\anti_aim.cpp" />
     <ClCompile Include="core\features\assistance\assistance.cpp" />
     <ClCompile Include="core\features\features.cpp" />
     <ClCompile Include="core\features\miscellaneous\miscellaneous.cpp" />
@@ -155,6 +156,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core\cache\cache.h" />
+    <ClInclude Include="core\features\anti_aim\anti_aim.h" />
     <ClInclude Include="core\features\assistance\assistance.h" />
     <ClInclude Include="core\features\features.h" />
     <ClInclude Include="core\features\miscellaneous\miscellaneous.h" />
@@ -180,6 +182,8 @@
     <ClInclude Include="core\ui\widgets.h" />
     <ClInclude Include="core\utils\utils.h" />
     <ClInclude Include="ext\fnv1a.h" />
+    <ClInclude Include="ext\fonts.h" />
+    <ClInclude Include="ext\font_awasome.h" />
     <ClInclude Include="ext\freetype\include\dlg\dlg.h" />
     <ClInclude Include="ext\freetype\include\dlg\output.h" />
     <ClInclude Include="ext\freetype\include\freetype\config\ftconfig.h" />

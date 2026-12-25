@@ -5,9 +5,8 @@ void Visuals::Paint()
 	if (!Variables::Visuals::Enable)
 		return;
 
-	if (!Interfaces::pEngineClient->IsInGame() || !Interfaces::pEngineClient->IsConnected()) {
+	if (!Interfaces::pEngineClient->IsInGame() || !Interfaces::pEngineClient->IsConnected()) 
 		return;
-	}
 
 	auto cachedEntities = Cache::GetEntitiesFromCache();
 	if (cachedEntities.empty())

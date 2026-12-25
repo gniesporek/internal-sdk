@@ -10,7 +10,11 @@ void UI::Setup()
 
     UI::Start();
     
+    Widgets::Render::ClearWidgets();
+
     Widgets::DrawForm(WindowPosition, WindowSize, "internal public");
+
+    Widgets::Render::DrawWidgets();
 
     UI::End();
 }
