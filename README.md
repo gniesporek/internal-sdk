@@ -29,7 +29,7 @@
 * FastStop
 
 
-<img width="415" height="309" alt="obraz" src="https://github.com/user-attachments/assets/2ad18b49-09a2-40df-bc53-3c41dd89fb3c" />
+<img width="502" height="469" alt="obraz" src="https://github.com/user-attachments/assets/f5bd88b5-dc7b-4786-aba4-b2b62ec86b9c" />
 
 <img width="423" height="314" alt="obraz" src="https://github.com/user-attachments/assets/b022af46-9074-45b9-935f-85fea29cf2fc" />
 
